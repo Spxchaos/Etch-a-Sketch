@@ -29,8 +29,37 @@ body{
     box-sizing: border-box;
 }
 
-#reset{
-    background-color: Blue;
+button{
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
     cursor: pointer;
-    
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#reset{
+    background: #3b82f6;
+    color: white;
+}
+
+#erase{
+    background: #ef4444;
+    color: white;
+}
+
+#color{
+    background: #10b981;
+    color: white;
+}
+
+
+button:hover{
+    transform: translateY(-2px);
+    opacity: 0.9;
 }

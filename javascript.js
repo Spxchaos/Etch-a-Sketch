@@ -1,4 +1,4 @@
-const main = document.querySelector("#container")
+const main = document.querySelector("#container");
 
 
 
@@ -17,7 +17,7 @@ for(let i=0;i < rows;i++){
         side.style.height = `${size}px`; 
         main.appendChild(side);
         side.addEventListener("mouseover", ()=>{
-        side.style.backgroundColor = `black`;
+        side.style.backgroundColor = `rgb(${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)})`;
             })
     }
 
@@ -49,10 +49,38 @@ const reset = document.querySelector("#reset");
         createGrid();
     })
 
-const erase = document.querySelector("erase");
 
-    erase.addEventListener('click', ()=>{
-        side.addEventListener('mouseover',()=>{
+
+
+
+
+const erase = document.querySelector("#erase");  //Eraser Mode
+
+    erase.addEventListener('click', eraseMode);
+
+
+    function eraseMode(){
+        const squares = document.querySelectorAll('.smol');
+
+        squares.forEach(side =>{
+          side.addEventListener('mouseover',()=>{
             side.style.backgroundColor = `white`;
         })
     })
+}
+
+
+ function colorMode(){
+    const squares = document.querySelectorAll('.smol');
+
+     squares.forEach(side =>{
+          side.addEventListener('mouseover',()=>{
+            side.style.backgroundColor = `rgb(${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)})` ;
+        })
+    })
+
+ }
+
+const colorFull = document.querySelector('#color');
+    
+colorFull.addEventListener('click', colorMode);
